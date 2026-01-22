@@ -1,120 +1,235 @@
- * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Segoe UI', sans-serif;
-    }
+ *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-    body {
-        height: 100vh;
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#6b8cff);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    transition:0.4s;
+}
 
-    .todo-container {
-        background: white;
-        width: 350px;
-        padding: 25px;
-        border-radius: 15px;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        animation: fadeIn 0.8s ease;
-    }
+/* Background animation */
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
 
-    h2 {
-        text-align: center;
-        margin-bottom: 15px;
-        color: #444;
-    }
+body.dark{
+    background:linear-gradient(-45deg,#111,#222,#333);
+}
 
-    .input-group {
-        display: flex;
-        gap: 10px;
-    }
+/* Container */
+.todo-container{
+    width:95%;
+    max-width:380px;
+    background:#fff;
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    animation:fadeIn 0.7s ease;
+}
 
-    input {
-        flex: 1;
-        padding: 10px;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        outline: none;
-        transition: 0.3s;
-    }
+body.dark .todo-container{
+    background:#1f1f1f;
+    color:white;
+}
 
-    input:focus {
-        border-color: #667eea;
-    }
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(0.9)}
+    to{opacity:1;transform:scale(1)}
+}
 
-    button {
-        background: #667eea;
-        color: white;
-        border: none;
-        padding: 10px 15px;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: 0.3s;
-    }
+/* Header */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
 
-    button:hover {
-        background: #5563d6;
-        transform: scale(1.05);
-    }
+h2{
+    display:flex;
+    gap:6px;
+    align-items:center;
+}
 
-    ul {
-        list-style: none;
-        margin-top: 20px;
-    }
+/* Toggle */
+.switch{
+    width:44px;
+    height:22px;
+    position:relative;
+}
+.switch input{display:none}
+.slider{
+    position:absolute;
+    inset:0;
+    background:#ccc;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.slider::before{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:white;
+    border-radius:50%;
+    top:2px;
+    left:3px;
+    transition:0.3s;
+}
+.switch input:checked + .slider{
+    background:#667eea;
+}
+.switch input:checked + .slider::before{
+    transform:translateX(22px);
+}
 
-    li {
-        background: #f2f2f2;
-        margin-bottom: 10px;
-        padding: 10px;
-        border-radius: 8px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        animation: slideIn 0.4s ease;
-    }
+/* Inputs */
+.input-group{
+    display:flex;
+    gap:8px;
+}
 
-    li span {
-        cursor: pointer;
-        transition: 0.3s;
-    }
+input{
+    flex:1;
+    padding:9px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+    min-width:0;
+}
 
-    li span:hover {
-        color: #667eea;
-    }
+body.dark input{
+    background:#2b2b2b;
+    color:white;
+    border:1px solid #444;
+}
 
-    .completed {
-        text-decoration: line-through;
-        color: gray;
-        opacity: 0.7;
-        animation: done 0.4s ease;
-    }
+/* Add button */
+.add-btn{
+    margin-top:10px;
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#667eea;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    animation:pulse 2s infinite;
+}
 
-    .delete {
-        background: #ff4d4d;
-        padding: 6px 10px;
-        border-radius: 50%;
-        font-size: 12px;
-    }
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(102,126,234,0.6)}
+    70%{box-shadow:0 0 0 10px rgba(102,126,234,0)}
+    100%{box-shadow:0 0 0 0 rgba(102,126,234,0)}
+}
 
-    .delete:hover {
-        background: #e60000;
-    }
+/* List */
+ul{
+    list-style:none;
+    margin-top:15px;
+}
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: scale(0.9); }
-        to { opacity: 1; transform: scale(1); }
-    }
+li{
+    background:#f4f4f4;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+    animation:slideIn 0.4s ease;
+}
 
-    @keyframes slideIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
+body.dark li{
+    background:#2a2a2a;
+}
 
-    @keyframes done {
-        from { background: #f2f2f2; }
-        to { background: #d7ffd9; }
+@keyframes slideIn{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.task{
+    font-weight:500;
+}
+
+.timer{
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* Due animation */
+.due{
+    border:2px solid red;
+    animation:shake 0.4s infinite, glow 1.2s infinite;
+}
+
+.cancel-btn {
+    margin-top: 6px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+    background: #ff9800;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Sparkles */
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    animation: sparkleFloat linear infinite;
+    pointer-events: none;
+}
+
+body.dark .sparkle {
+    background: radial-gradient(circle, #ffd700, #ffb700);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.9),
+                0 0 16px rgba(255, 183, 0, 0.6);
+}
+
+@keyframes sparkleFloat {
+    from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
     }
+    to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes shake{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-4px)}
+    50%{transform:translateX(4px)}
+    75%{transform:translateX(-4px)}
+    100%{transform:translateX(0)}
+}
+
+@keyframes glow{
+    0%{box-shadow:0 0 5px red}
+    50%{box-shadow:0 0 20px red}
+    100%{box-shadow:0 0 5px red}
+}
+
+/* Mobile */
+@media(max-width:480px){
+    .input-group{
+        flex-direction:column;
+    }
+}
